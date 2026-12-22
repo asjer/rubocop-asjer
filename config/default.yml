@@ -86,6 +86,11 @@ Asjer/NoDefaultTranslation:
   Enabled: true
   VersionAdded: "0.1.0"
 
+Asjer/PrivateOnlyModuleLayout:
+  Description: Puts the methods of a module with only private methods unindented under `private`, after a blank line.
+  Enabled: true
+  VersionAdded: "0.6.0"
+
 Asjer/RailsClassOrder:
   Description: Enforces consistent ordering of declarative methods in Rails models.
   Enabled: true

@@ -44,6 +44,33 @@ t('some.key')
 I18n.t('some.key')
 ```
 
+### Asjer/PrivateOnlyModuleLayout
+
+Lays out a module whose methods are all private: `private` at the top, a blank line after it and the methods not indented. Classes, and modules that also have public methods, keep their private methods indented under `private` (`Layout/IndentationConsistency` with `indented_internal_methods`). An `included do` block or `extend` above `private` still counts as a private-only module.
+
+```ruby
+# bad
+module Answers
+  private
+    def replay(body)
+      body
+    end
+end
+
+# good
+module Answers
+  private
+
+  def replay(body)
+    body
+  end
+end
+```
+
+Autocorrect dedents everything from the first method to the last, including comments, but leaves heredoc bodies as they are.
+
+This layout matches `Layout/IndentationConsistency` with `indented_internal_methods` and `Layout/AccessModifierIndentation` with `indent`. It conflicts with `Layout/IndentationWidth` under `indented_internal_methods`, which wants the methods indented; disable that cop (as `rubocop-rails-omakase` does) when you enable this one.
+
 ### Asjer/RailsClassOrder
 
 Enforces consistent ordering of declarative methods in Rails models. Methods are grouped into three categories: associations, callbacks, and others. Groups are separated by blank lines.
